@@ -1,0 +1,387 @@
+/* ===================================
+   赛博朋克核心样式
+   ================================== */
+
+:root {
+    /* 赛博色板 */
+    --cyber-primary: #00f0ff;
+    --cyber-secondary: #ff00ff;
+    --cyber-accent: #ffff00;
+    --cyber-dark: #0a0e27;
+    --cyber-darker: #050817;
+    --cyber-purple: #9d00ff;
+    --cyber-pink: #ff006e;
+    --cyber-green: #00ff41;
+    
+    /* 毛玻璃效果 */
+    --glass-bg: rgba(10, 14, 39, 0.7);
+    --glass-border: rgba(0, 240, 255, 0.3);
+    
+    /* 动画速度 */
+    --anim-fast: 0.3s;
+    --anim-normal: 0.6s;
+    --anim-slow: 1.2s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--cyber-darker);
+    color: var(--cyber-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ===================================
+   背景效果
+   ================================== */
+
+.cyber-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: 
+        radial-gradient(ellipse at top, rgba(157, 0, 255, 0.15), transparent 50%),
+        radial-gradient(ellipse at bottom, rgba(0, 240, 255, 0.15), transparent 50%),
+        var(--cyber-darker);
+}
+
+/* 扫描线效果 */
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    animation: scanline 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scanline {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(10px); }
+}
+
+/* 网格背景 */
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grid-move 20s linear infinite;
+}
+
+@keyframes grid-move {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+}
+
+/* ===================================
+   容器布局
+   ================================== */
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ===================================
+   头部样式
+   ================================== */
+
+.cyber-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    margin-bottom: 40px;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    box-shadow: 
+        0 0 20px rgba(0, 240, 255, 0.2),
+        inset 0 0 20px rgba(0, 240, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 240, 255, 0.1),
+        transparent
+    );
+    animation: header-shine 3s infinite;
+}
+
+@keyframes header-shine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.logo-section h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 5px;
+}
+
+/* Glitch效果 */
+.glitch {
+    position: relative;
+    color: var(--cyber-primary);
+    animation: glitch-text 5s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+.glitch::before {
+    color: var(--cyber-pink);
+    animation: glitch-anim-1 2s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+}
+
+.glitch::after {
+    color: var(--cyber-secondary);
+    animation: glitch-anim-2 3s infinite;
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-anim-1 {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+}
+
+@keyframes glitch-anim-2 {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(2px, -2px); }
+    40% { transform: translate(2px, 2px); }
+    60% { transform: translate(-2px, -2px); }
+    80% { transform: translate(-2px, 2px); }
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--cyber-secondary);
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+/* 系统状态 */
+.system-status {
+    display: flex;
+    gap: 30px;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.status-label {
+    font-size: 0.75rem;
+    color: var(--cyber-primary);
+    opacity: 0.6;
+    letter-spacing: 1px;
+}
+
+.status-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--cyber-green);
+    text-shadow: 0 0 10px currentColor;
+}
+
+.status-value.online {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* ===================================
+   卡片基础样式
+   ================================== */
+
+.cyber-card {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    transition: all var(--anim-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--cyber-primary),
+        transparent
+    );
+    animation: card-line 2s infinite;
+}
+
+@keyframes card-line {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.cyber-card:hover {
+    border-color: var(--cyber-primary);
+    box-shadow: 
+        0 0 30px rgba(0, 240, 255, 0.4),
+        inset 0 0 20px rgba(0, 240, 255, 0.1);
+    transform: translateY(-5px);
+}
+
+/* ===================================
+   按钮样式
+   ================================== */
+
+.cyber-btn {
+    font-family: 'Orbitron', sans-serif;
+    padding: 12px 30px;
+    background: transparent;
+    border: 2px solid var(--cyber-primary);
+    color: var(--cyber-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--anim-fast);
+}
+
+.cyber-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--cyber-primary);
+    transition: left var(--anim-fast);
+    z-index: -1;
+}
+
+.cyber-btn:hover {
+    color: var(--cyber-dark);
+    box-shadow: 0 0 20px var(--cyber-primary);
+}
+
+.cyber-btn:hover::before {
+    left: 0;
+}
+
+/* ===================================
+   段落标题
+   ================================== */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--glass-border);
+}
+
+.title-icon {
+    font-size: 1.5rem;
+    color: var(--cyber-secondary);
+    text-shadow: 0 0 10px currentColor;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.section-title h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--cyber-primary);
+    letter-spacing: 2px;
+}
+
+/* ===================================
+   响应式设计
+   ================================== */
+
+@media (max-width: 768px) {
+    .cyber-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .logo-section h1 {
+        font-size: 1.8rem;
+    }
+    
+    .system-status {
+        width: 100%;
+        justify-content: space-around;
+    }
+    
+    .section-title h2 {
+        font-size: 1.3rem;
+    }
+}

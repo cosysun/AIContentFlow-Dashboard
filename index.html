@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIContentFlow - 赛博监控中心</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/cyberpunk.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景效果 -->
+    <div class="cyber-bg">
+        <div class="scanlines"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 头部导航 -->
+        <header class="cyber-header">
+            <div class="logo-section">
+                <h1 class="glitch" data-text="AIContentFlow">AIContentFlow</h1>
+                <span class="subtitle">CYBER MONITOR SYSTEM v2.0</span>
+            </div>
+            <div class="system-status">
+                <div class="status-item">
+                    <span class="status-label">SYSTEM</span>
+                    <span class="status-value online">ONLINE</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">TIME</span>
+                    <span class="status-value" id="current-time">--:--:--</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">TASKS</span>
+                    <span class="status-value" id="task-count">--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 工作流状态面板 -->
+        <section class="workflow-status">
+            <div class="section-title">
+                <span class="title-icon">▶</span>
+                <h2>工作流状态</h2>
+            </div>
+            <div class="workflow-cards" id="workflow-cards">
+                <!-- 动态生成 -->
+            </div>
+        </section>
+
+        <!-- 热点雷达 -->
+        <section class="hotspot-radar">
+            <div class="section-title">
+                <span class="title-icon">◉</span>
+                <h2>热点雷达 - 数据源监控</h2>
+            </div>
+            <div class="radar-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+            <div class="data-sources" id="data-sources">
+                <!-- 动态生成 -->
+            </div>
+        </section>
+
+        <!-- Top 5 选题卡片墙 -->
+        <section class="topic-wall">
+            <div class="section-title">
+                <span class="title-icon">★</span>
+                <h2>今日推荐选题 TOP 5</h2>
+                <button class="refresh-btn" onclick="refreshTopics()">
+                    <span>刷新</span>
+                </button>
+            </div>
+            <div class="topic-cards" id="topic-cards">
+                <!-- 动态生成 -->
+            </div>
+        </section>
+
+        <!-- 创作进度追踪 -->
+        <section class="creation-progress">
+            <div class="section-title">
+                <span class="title-icon">◆</span>
+                <h2>创作流程追踪</h2>
+            </div>
+            <div class="progress-pipeline" id="progress-pipeline">
+                <!-- 动态生成八段式流程 -->
+            </div>
+        </section>
+
+        <!-- 历史归档 -->
+        <section class="archive-section">
+            <div class="section-title">
+                <span class="title-icon">◈</span>
+                <h2>历史归档</h2>
+            </div>
+            <div class="archive-list" id="archive-list">
+                <!-- 动态生成 -->
+            </div>
+        </section>
+    </div>
+
+    <!-- 悬浮操作面板 -->
+    <div class="floating-controls">
+        <button class="control-btn" onclick="toggleFullscreen()" title="全屏">
+            <span>⛶</span>
+        </button>
+        <button class="control-btn" onclick="toggleTheme()" title="切换主题">
+            <span>◐</span>
+        </button>
+        <button class="control-btn" onclick="showSettings()" title="设置">
+            <span>⚙</span>
+        </button>
+    </div>
+
+    <!-- 脚本引入 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/radar.js"></script>
+    <script src="js/workflow.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
